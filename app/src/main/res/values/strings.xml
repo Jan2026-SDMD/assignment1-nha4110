@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">Gymnastics App</string>
+    <string name="welcome_game">Welcome to GameActivity!</string>
 </resources>
