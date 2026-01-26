@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bài tập 1</string>
+
+    <!-- Default values -->
+    <string name="score_default">Điểm: 0</string>
+    <string name="element_default">Động tác: 0</string>
+    <string name="status_ready">Sẵn sàng</string>
+
+    <!-- Dynamic formats -->
+    <string name="score_format">Điểm: %1$d</string>
+    <string name="element_format">Động tác: %1$d</string>
+
+    <!-- Buttons -->
+    <string name="perform">Thực hiện</string>
+    <string name="deduction">Khấu trừ</string>
+    <string name="reset">Đặt lại</string>
+
+    <!-- Status messages -->
+    <string name="routine_complete">Hoàn thành bài tập</string>
+    <string name="deduction_taken">Đã khấu trừ — kết thúc bài tập</string>
+</resources>

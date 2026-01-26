@@ -1,4 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Gymnastics App</string>
-    <string name="welcome_game">Welcome to GameActivity!</string>
+    <string name="app_name">Assignment 1</string>
+
+    <!-- Default values -->
+    <string name="score_default">Score: 0</string>
+    <string name="element_default">Element: 0</string>
+    <string name="status_ready">Ready</string>
+
+    <!-- Dynamic formats -->
+    <string name="score_format">Score: %1$d</string>
+    <string name="element_format">Element: %1$d</string>
+
+    <!-- Buttons -->
+    <string name="perform">Perform</string>
+    <string name="deduction">Deduction</string>
+    <string name="reset">Reset</string>
+
+    <!-- Status messages -->
+    <string name="routine_complete">Routine complete</string>
+    <string name="deduction_taken">Deduction taken — routine ended</string>
 </resources>
