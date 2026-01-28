@@ -1,44 +1,137 @@
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:padding="16dp"
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:padding="16dp">
 
-    <TextView
-        android:id="@+id/scoreText"
-        android:text="@string/score_default"
-        android:textSize="40sp"
-        android:layout_alignParentStart="true"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"/>
+    <!-- Left side: GIF + score -->
+    <FrameLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="2"
+        android:layout_marginEnd="8dp">
 
-    <TextView
-        android:id="@+id/elementText"
-        android:layout_below="@id/scoreText"
-        android:text="@string/element_default"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"/>
+        <!-- Animated GIF background -->
+        <pl.droidsonroids.gif.GifImageView
+            android:id="@+id/gifBackground"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:src="@drawable/background"
+            android:contentDescription="@null" />
 
-    <Button
-        android:id="@+id/performButton"
-        android:text="@string/perform"
-        android:layout_alignParentEnd="true"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"/>
+        <!-- Current score overlay -->
+        <TextView
+            android:id="@+id/scoreText"
+            android:text="@string/score_default"
+            android:textSize="36sp"
+            android:textColor="@android:color/black"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center" />
+    </FrameLayout>
 
-    <Button
-        android:id="@+id/deductionButton"
-        android:text="@string/deduction"
-        android:layout_below="@id/performButton"
-        android:layout_alignParentEnd="true"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"/>
+    <!-- Right side: controls -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:gravity="center_horizontal">
 
-    <Button
-        android:id="@+id/resetButton"
-        android:text="@string/reset"
-        android:layout_below="@id/deductionButton"
-        android:layout_alignParentEnd="true"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"/>
+        <!-- User name input -->
+        <EditText
+            android:id="@+id/nameInput"
+            android:hint="@string/enter_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
+            android:inputType="textPersonName"
+            android:autofillHints="name"
+            android:textColor="@android:color/black"
+            android:textColorHint="@android:color/darker_gray"
+            />
 
-</RelativeLayout>
+        <!-- Divider line -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@android:color/darker_gray"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="8dp" />
+
+        <!-- Timer (left) and High Score (right) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:weightSum="2"
+            android:baselineAligned="false">
+
+            <TextView
+                android:id="@+id/timerText"
+                android:text="@string/timer_default"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="18sp"
+                android:gravity="start" />
+
+            <TextView
+                android:id="@+id/highScoreText"
+                android:text="@string/high_score_default"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="18sp"
+                android:gravity="end" />
+        </LinearLayout>
+
+        <!-- Element and Status text -->
+        <TextView
+            android:id="@+id/elementText"
+            android:text="@string/element_default"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" />
+
+        <TextView
+            android:id="@+id/statusText"
+            android:text="@string/status_ready"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" />
+
+        <!-- Buttons stacked vertically -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_marginTop="16dp">
+
+            <Button
+                android:id="@+id/performButton"
+                android:text="@string/perform"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <Button
+                android:id="@+id/deductionButton"
+                android:text="@string/deduction"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" />
+
+            <Button
+                android:id="@+id/resetButton"
+                android:text="@string/reset"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

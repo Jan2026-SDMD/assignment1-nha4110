@@ -1,4 +1,3 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Bài tập 1</string>
 
@@ -6,6 +5,9 @@
     <string name="score_default">Điểm: 0</string>
     <string name="element_default">Động tác: 0</string>
     <string name="status_ready">Sẵn sàng</string>
+    <string name="timer_default">Thời gian: 00:00</string>
+    <string name="high_score_default">Điểm cao nhất: 0</string>
+    <string name="enter_name">Nhập tên của bạn</string>
 
     <!-- Dynamic formats -->
     <string name="score_format">Điểm: %1$d</string>

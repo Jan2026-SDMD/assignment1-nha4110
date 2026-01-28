@@ -3,31 +3,65 @@ package au.edu.swin.cos30017.assignment1
 import android.graphics.Color
 import androidx.core.graphics.toColorInt
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
+import android.view.View
 import android.widget.Button
+import android.widget.EditText
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import pl.droidsonroids.gif.GifImageView
+import java.util.Locale
 
 class GameActivity : AppCompatActivity() {
 
     private var score = 0
     private var currentElement = 0
     private var routineEnded = false
+    private var highScore = 0
+
+    private var startTime: Long = 0
+    private lateinit var timerHandler: Handler
+    private lateinit var timerRunnable: Runnable
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Android will auto-switch between res/layout and res/layout-land
         setContentView(R.layout.activity_game)
 
         val scoreText = findViewById<TextView>(R.id.scoreText)
         val elementText = findViewById<TextView>(R.id.elementText)
-        val statusText = findViewById<TextView>(R.id.statusText)
+        val congratsText = findViewById<TextView>(R.id.congratsText)
+        val timerText = findViewById<TextView>(R.id.timerText)
+        val highScoreText = findViewById<TextView>(R.id.highScoreText)
+        val nameInput = findViewById<EditText>(R.id.nameInput)
 
         val performButton = findViewById<Button>(R.id.performButton)
         val deductionButton = findViewById<Button>(R.id.deductionButton)
         val resetButton = findViewById<Button>(R.id.resetButton)
 
-        // Perform button logic
+        val gifView = findViewById<GifImageView>(R.id.gifBackground)
+        gifView.setImageResource(R.drawable.background)
+
+        // ✅ Default name to avoid lint warning
+        if (nameInput.text.isEmpty()) {
+            nameInput.setText("User")
+        }
+
+        // ✅ Start timer immediately
+        startTime = System.currentTimeMillis()
+        timerHandler = Handler(Looper.getMainLooper())
+        timerRunnable = object : Runnable {
+            override fun run() {
+                val elapsed = System.currentTimeMillis() - startTime
+                val seconds = (elapsed / 1000) % 60
+                val minutes = (elapsed / 1000) / 60
+                timerText.text = String.format(Locale.getDefault(), "Timer: %02d:%02d", minutes, seconds)
+                timerHandler.postDelayed(this, 1000)
+            }
+        }
+        timerHandler.post(timerRunnable)
+
         performButton.setOnClickListener {
             if (routineEnded || currentElement >= 10) return@setOnClickListener
 
@@ -35,7 +69,8 @@ class GameActivity : AppCompatActivity() {
             val points = when (currentElement) {
                 in 1..3 -> 1
                 in 4..7 -> 2
-                else -> 3
+                in 8..10 -> 3
+                else -> 0
             }
 
             score = (score + points).coerceIn(0, 20)
@@ -44,11 +79,22 @@ class GameActivity : AppCompatActivity() {
             updateUI(scoreText, elementText)
 
             if (currentElement == 10) {
-                statusText.text = getString(R.string.routine_complete)
+                routineEnded = true
+                val elapsed = System.currentTimeMillis() - startTime
+                val seconds = (elapsed / 1000) % 60
+                val minutes = (elapsed / 1000) / 60
+                congratsText.text = String.format(Locale.getDefault(),
+                    "Congratulations! Score: %d, Time: %02d:%02d", score, minutes, seconds)
+                congratsText.visibility = View.VISIBLE
+
+                // ✅ Always compare score to high score
+                if (score > highScore) {
+                    highScore = score
+                }
+                highScoreText.text = "High Score: $highScore"
             }
         }
 
-        // Deduction button logic
         deductionButton.setOnClickListener {
             if (currentElement == 0 || currentElement >= 10 || routineEnded) return@setOnClickListener
 
@@ -56,19 +102,28 @@ class GameActivity : AppCompatActivity() {
             routineEnded = true
             Log.d("GAME", "Deduction applied")
 
-            statusText.text = getString(R.string.deduction_taken)
+            congratsText.text = getString(R.string.deduction_taken)
+            congratsText.visibility = View.VISIBLE
             updateUI(scoreText, elementText)
+
+            // ✅ Compare score to high score even after deduction
+            if (score > highScore) {
+                highScore = score
+            }
+            highScoreText.text = "High Score: $highScore"
         }
 
-        // Reset button logic
         resetButton.setOnClickListener {
             score = 0
             currentElement = 0
             routineEnded = false
+            congratsText.visibility = View.GONE
             Log.d("GAME", "Game reset")
 
-            statusText.text = getString(R.string.status_ready)
             updateUI(scoreText, elementText)
+
+            // Reset timer
+            startTime = System.currentTimeMillis()
         }
     }
 
@@ -80,7 +135,8 @@ class GameActivity : AppCompatActivity() {
             when (currentElement) {
                 in 1..3 -> Color.BLUE
                 in 4..7 -> Color.GREEN
-                else -> "#FFA500".toColorInt() // Orange for final elements
+                in 8..10 -> "#FFA500".toColorInt()
+                else -> Color.BLACK
             }
         )
     }
@@ -90,5 +146,6 @@ class GameActivity : AppCompatActivity() {
         outState.putInt("score", score)
         outState.putInt("element", currentElement)
         outState.putBoolean("ended", routineEnded)
+        outState.putInt("highScore", highScore)
     }
 }
