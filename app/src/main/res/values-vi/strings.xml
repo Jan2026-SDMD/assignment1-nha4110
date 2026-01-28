@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Bài tập 1</string>
+    <string name="app_name">Gymnastic App</string>
 
     <!-- Default values -->
     <string name="score_default">Điểm: 0</string>

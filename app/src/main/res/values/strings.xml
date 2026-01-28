@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Assignment 1</string>
+    <string name="app_name">Gymnastic App</string>
 
     <!-- Default values -->
     <string name="score_default">Score: 0</string>
