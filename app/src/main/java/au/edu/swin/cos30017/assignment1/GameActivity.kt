@@ -39,16 +39,18 @@ class GameActivity : AppCompatActivity() {
         val performButton = findViewById<Button>(R.id.performButton)
         val deductionButton = findViewById<Button>(R.id.deductionButton)
         val resetButton = findViewById<Button>(R.id.resetButton)
+        val langButton = findViewById<Button>(R.id.langButton)
 
         val gifView = findViewById<GifImageView>(R.id.gifBackground)
         gifView.setImageResource(R.drawable.background)
 
-        // ✅ Default name to avoid lint warning
+        // ✅ Default name based on locale
+        val currentLocale = resources.configuration.locales[0]
         if (nameInput.text.isEmpty()) {
-            nameInput.setText("User")
+            nameInput.setText(getString(R.string.user_default))
         }
 
-        // ✅ Start timer immediately
+        // ✅ Start timer immediately using string resource
         startTime = System.currentTimeMillis()
         timerHandler = Handler(Looper.getMainLooper())
         timerRunnable = object : Runnable {
@@ -56,7 +58,11 @@ class GameActivity : AppCompatActivity() {
                 val elapsed = System.currentTimeMillis() - startTime
                 val seconds = (elapsed / 1000) % 60
                 val minutes = (elapsed / 1000) / 60
-                timerText.text = String.format(Locale.getDefault(), "Timer: %02d:%02d", minutes, seconds)
+                timerText.text = String.format(
+                    Locale.getDefault(),
+                    getString(R.string.timer_default).replace("00:00", "%02d:%02d"),
+                    minutes, seconds
+                )
                 timerHandler.postDelayed(this, 1000)
             }
         }
@@ -83,15 +89,17 @@ class GameActivity : AppCompatActivity() {
                 val elapsed = System.currentTimeMillis() - startTime
                 val seconds = (elapsed / 1000) % 60
                 val minutes = (elapsed / 1000) / 60
-                congratsText.text = String.format(Locale.getDefault(),
-                    "Congratulations! Score: %d, Time: %02d:%02d", score, minutes, seconds)
+                congratsText.text = String.format(
+                    Locale.getDefault(),
+                    getString(R.string.routine_complete) +
+                            " Score: %d, Time: %02d:%02d", score, minutes, seconds
+                )
                 congratsText.visibility = View.VISIBLE
 
-                // ✅ Always compare score to high score
                 if (score > highScore) {
                     highScore = score
                 }
-                highScoreText.text = "High Score: $highScore"
+                highScoreText.text = getString(R.string.high_score_default).replace("0", highScore.toString())
             }
         }
 
@@ -106,11 +114,10 @@ class GameActivity : AppCompatActivity() {
             congratsText.visibility = View.VISIBLE
             updateUI(scoreText, elementText)
 
-            // ✅ Compare score to high score even after deduction
             if (score > highScore) {
                 highScore = score
             }
-            highScoreText.text = "High Score: $highScore"
+            highScoreText.text = getString(R.string.high_score_default).replace("0", highScore.toString())
         }
 
         resetButton.setOnClickListener {
@@ -122,9 +129,23 @@ class GameActivity : AppCompatActivity() {
 
             updateUI(scoreText, elementText)
 
-            // Reset timer
             startTime = System.currentTimeMillis()
         }
+
+        // ✅ Language switch button
+        langButton.setOnClickListener {
+            val currentLocaleNow = resources.configuration.locales[0]
+            val newLocale = if (currentLocaleNow.language == "vi") Locale.ENGLISH else Locale("vi")
+
+            val config = resources.configuration
+            config.setLocale(newLocale)
+            resources.updateConfiguration(config, resources.displayMetrics)
+
+            recreate()
+        }
+
+        // ✅ Update language button text based on current locale
+        langButton.text = if (currentLocale.language == "vi") "VN" else "EN"
     }
 
     private fun updateUI(scoreText: TextView, elementText: TextView) {

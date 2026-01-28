@@ -8,6 +8,7 @@
     <string name="timer_default">Thời gian: 00:00</string>
     <string name="high_score_default">Điểm cao nhất: 0</string>
     <string name="enter_name">Nhập tên của bạn</string>
+    <string name="user_default">Người dùng</string>
 
     <!-- Dynamic formats -->
     <string name="score_format">Điểm: %1$d</string>
@@ -21,4 +22,8 @@
     <!-- Status messages -->
     <string name="routine_complete">Hoàn thành bài tập</string>
     <string name="deduction_taken">Đã khấu trừ — kết thúc bài tập</string>
+
+    <!-- Change language -->
+    <string name="change_language">VN</string>
+
 </resources>
