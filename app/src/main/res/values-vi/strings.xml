@@ -11,8 +11,6 @@
     <string name="user_default">Người dùng</string>
     <string name="user_default_en">User</string>
     <string name="user_default_vi">Người dùng</string>
-
-    <!-- Dynamic formats -->
     <string name="score_format">Điểm: %1$d</string>
     <string name="element_format">Động tác: %1$d</string>
 
@@ -24,7 +22,7 @@
 
     <!-- Change language -->
     <string name="change_language">VN</string>
-    <!-- Message output -->
+    <!-- Vn block -->
     <string name="message_output1">đã kết thúc routine lúc</string>
     <string name="message_output2">với số điểm cuối cùng là</string>
 

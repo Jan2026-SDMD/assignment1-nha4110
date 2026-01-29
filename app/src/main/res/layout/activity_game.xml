@@ -5,7 +5,7 @@
     android:orientation="vertical"
     android:padding="12dp">
 
-    <!-- Title -->
+    <!-- title -->
     <TextView
         android:id="@+id/titleText"
         android:layout_width="match_parent"
@@ -34,7 +34,9 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:textSize="16sp"
-            android:gravity="start" />
+            android:gravity="start"
+            android:textColor="@color/black"
+            />
 
         <TextView
             android:id="@+id/highScoreText"
@@ -43,7 +45,9 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:textSize="16sp"
-            android:gravity="end" />
+            android:gravity="end"
+            android:textColor="@color/black"
+            />
     </LinearLayout>
 
     <!-- User name input -->
@@ -60,7 +64,7 @@
         android:textColorHint="@android:color/black"
         android:maxWidth="400dp" />
 
-    <!-- Score + Element + Routine Complete (white background) -->
+    <!-- Score + Element + Routine -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -70,7 +74,7 @@
         android:padding="8dp"
         android:layout_marginTop="8dp">
 
-        <!-- Score + Element row side by side -->
+        <!-- Score + Element -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -99,7 +103,7 @@
                 android:gravity="center" />
         </LinearLayout>
 
-        <!-- Routine Complete Message -->
+        <!-- Routine output Message -->
         <TextView
             android:id="@+id/congratsText"
             android:layout_width="wrap_content"
@@ -112,7 +116,7 @@
             android:gravity="center" />
     </LinearLayout>
 
-    <!-- GIF background fills most of remaining space -->
+    <!-- GIF background fills  -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -122,67 +126,67 @@
         <pl.droidsonroids.gif.GifImageView
             android:id="@+id/gifBackground"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="356dp"
             android:contentDescription="@null"
             android:scaleType="centerCrop"
             android:src="@drawable/background" />
     </FrameLayout>
 
-    <!-- Buttons stacked vertically (now 4 buttons including language) -->
+    <!-- Buttons stacked vertically  -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="0dp"
+        android:layout_height="164dp"
+        android:layout_marginTop="8dp"
         android:layout_weight="1"
-        android:orientation="vertical"
         android:gravity="center"
-        android:layout_marginTop="8dp">
-
+        android:orientation="vertical">
+        //perform
         <Button
             android:id="@+id/performButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="32dp"
             android:layout_marginEnd="32dp"
-            android:text="@string/perform"
             android:backgroundTint="#004D98"
-            android:textColor="@android:color/white"
-            android:maxWidth="400dp" />
-
+            android:maxWidth="400dp"
+            android:text="@string/perform"
+            android:textColor="@android:color/white" />
+        // deduc
         <Button
             android:id="@+id/deductionButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="32dp"
-            android:layout_marginEnd="32dp"
             android:layout_marginTop="6dp"
-            android:text="@string/deduction"
+            android:layout_marginEnd="32dp"
             android:backgroundTint="#A50044"
-            android:textColor="@android:color/white"
-            android:maxWidth="400dp" />
-
+            android:maxWidth="400dp"
+            android:text="@string/deduction"
+            android:textColor="@android:color/white" />
+        // reset
         <Button
             android:id="@+id/resetButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="32dp"
-            android:layout_marginEnd="32dp"
             android:layout_marginTop="6dp"
-            android:text="@string/reset"
+            android:layout_marginEnd="32dp"
             android:backgroundTint="#FFCB00"
-            android:textColor="@android:color/black"
-            android:maxWidth="400dp" />
-
+            android:maxWidth="400dp"
+            android:text="@string/reset"
+            android:textColor="@android:color/black" />
+        // lan change
         <Button
             android:id="@+id/langButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="32dp"
-            android:layout_marginEnd="32dp"
             android:layout_marginTop="6dp"
-            android:text="@string/change_language"
+            android:layout_marginEnd="32dp"
             android:backgroundTint="#1D2951"
-            android:textColor="@android:color/white"
-            android:maxWidth="400dp" />
+            android:maxWidth="400dp"
+            android:text="@string/change_language"
+            android:textColor="@android:color/white" />
 
     </LinearLayout>
 </LinearLayout>
