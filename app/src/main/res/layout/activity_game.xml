@@ -140,7 +140,7 @@
         android:layout_weight="1"
         android:gravity="center"
         android:orientation="vertical">
-        //perform
+
         <Button
             android:id="@+id/performButton"
             android:layout_width="match_parent"
@@ -151,7 +151,6 @@
             android:maxWidth="400dp"
             android:text="@string/perform"
             android:textColor="@android:color/white" />
-        // deduc
         <Button
             android:id="@+id/deductionButton"
             android:layout_width="match_parent"
@@ -163,7 +162,7 @@
             android:maxWidth="400dp"
             android:text="@string/deduction"
             android:textColor="@android:color/white" />
-        // reset
+
         <Button
             android:id="@+id/resetButton"
             android:layout_width="match_parent"
@@ -175,7 +174,7 @@
             android:maxWidth="400dp"
             android:text="@string/reset"
             android:textColor="@android:color/black" />
-        // lan change
+
         <Button
             android:id="@+id/langButton"
             android:layout_width="match_parent"

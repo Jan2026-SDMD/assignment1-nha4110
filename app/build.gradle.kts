@@ -50,6 +50,6 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
 
-    //  GIF 
+    //  GIF
     implementation(libs.gifDrawable)
 }
