@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Gymnastic App</string>
+    <string name="app_name">Gymnastics App</string>
 
     <!-- Default values -->
     <string name="score_default">Score: 0</string>
@@ -9,6 +9,8 @@
     <string name="high_score_default">High Score: 0</string>
     <string name="enter_name">Enter your name</string>
     <string name="user_default">User</string>
+    <string name="user_default_en">User</string>
+    <string name="user_default_vi">Người dùng</string>
 
     <!-- Dynamic formats -->
     <string name="score_format">Score: %1$d</string>
@@ -19,9 +21,10 @@
     <string name="deduction">Deduction</string>
     <string name="reset">Reset</string>
 
-    <!-- Status messages -->
-    <string name="routine_complete">Routine complete</string>
-    <string name="deduction_taken">Deduction taken — routine ended</string>
     <!-- Change language -->
     <string name="change_language">EN</string>
+    <!-- Message output -->
+    <!-- English -->
+    <string name="message_output1">has ended routine at</string>
+    <string name="message_output2">with the final score of</string>
 </resources>
