@@ -295,4 +295,5 @@ class GameActivity : AppCompatActivity() {
             timerHandler.post(timerRunnable)
         }
     }
+    fun getCurrentElement(): Int { return currentElement } // testing perpose
 }
