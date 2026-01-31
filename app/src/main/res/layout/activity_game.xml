@@ -151,6 +151,7 @@
             android:maxWidth="400dp"
             android:text="@string/perform"
             android:textColor="@android:color/white" />
+
         <Button
             android:id="@+id/deductionButton"
             android:layout_width="match_parent"
